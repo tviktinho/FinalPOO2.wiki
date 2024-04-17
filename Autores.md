@@ -1,2 +1,1 @@
-Lucas Dornelles Correia
-Victor Brizante
+Lucas Dornelles Correia e Victor Brizante
