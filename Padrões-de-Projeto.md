@@ -19,7 +19,7 @@ public class GerenciadorBDFacede {
 O padrão Factory é usado no sistema para encapsular a lógica de criação de objetos, permitindo a criação de diferentes tipos de objetos com interfaces comuns sem especificar suas classes concretas. Aplicamos este padrão para a criação de objetos Editora, facilitando a expansão e manutenção do sistema ao adicionar novos tipos de editoras ou modificar as existentes sem alterar o código cliente.
 
 Snippet de Código:
-```
+```java
 public interface EditoraFactory {
     Editora createEditora(String nome);
 }
