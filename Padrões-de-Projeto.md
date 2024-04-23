@@ -19,21 +19,23 @@ public class GerenciadorBDFacede {
 O padrão Factory é usado no sistema para encapsular a lógica de criação de objetos, permitindo a criação de diferentes tipos de objetos com interfaces comuns sem especificar suas classes concretas. Aplicamos este padrão para a criação de objetos Editora, facilitando a expansão e manutenção do sistema ao adicionar novos tipos de editoras ou modificar as existentes sem alterar o código cliente.
 
 Snippet de Código:
-`public interface EditoraFactory {`
-    `Editora createEditora(String nome);`
-`}`
 
-`public class ConcretaEditoraFactory implements EditoraFactory {`
-    `@Override`
-    `public Editora createEditora(String nome) {`
-        `return new Editora(nome);`
-    `}`
-`}`
+public interface EditoraFactory {
+    Editora createEditora(String nome);
+}
+
+public class ConcretaEditoraFactory implements EditoraFactory {
+    @Override
+    public Editora createEditora(String nome) {
+        return new Editora(nome);
+    }
+}
 
 # Facade
 O padrão Facade é implementado através da classe GerenciadorBDFacede para fornecer uma interface simplificada aos complexos subsistemas do banco de dados. Isso permite aos clientes operarem com complexas operações de maneira mais simples, organizando melhor o código e reduzindo dependências cruzadas.
 
 Snippet de Código:
+
 public class GerenciadorBDFacede {
     public void registrarUsuario(String nome, String email) {
         Usuario usuario = new Usuario(nome, email);
