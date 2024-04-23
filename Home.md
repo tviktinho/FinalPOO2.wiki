@@ -3,4 +3,7 @@ Este sistema é uma plataforma de gerenciamento de biblioteca que permite aos us
 A motivação para desenvolver este sistema veio da necessidade de modernizar o gerenciamento de bibliotecas, tornando-o mais acessível e eficiente através do uso de tecnologia. Escolhemos este projeto para explorar padrões de projeto avançados e práticas de desenvolvimento robustas em um contexto realista.
 
 Screenshots e Logo
-![logojava](https://github.com/tviktinho/FinalPOO2/assets/123431314/09bd8b99-5395-460b-8892-2e7cc2a8b441)
+Logo:
+
+![logojava](https://github.com/tviktinho/FinalPOO2/assets/123431314/18435192-f60a-4a90-a2a0-94480bf54e23)
+
