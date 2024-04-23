@@ -35,7 +35,6 @@ O padrão Facade é implementado através da classe GerenciadorBDFacede para for
 
 Snippet de Código:
 public class GerenciadorBDFacede {
-    // Facade oferece métodos simplificados para operações complexas
     public void registrarUsuario(String nome, String email) {
         Usuario usuario = new Usuario(nome, email);
         usuarios.add(usuario);
