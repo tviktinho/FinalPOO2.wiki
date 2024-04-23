@@ -2,6 +2,7 @@
 Utilizamos o padrão Singleton para garantir uma única instância da classe GerenciadorBDFacede, responsável pela gestão da conexão com o banco de dados.
 
 Snippet de Código:
+```java
 public class GerenciadorBDFacede {
     private static GerenciadorBDFacede instancia;
 
@@ -14,7 +15,7 @@ public class GerenciadorBDFacede {
         return instancia;
     }
 }
-
+```
 # Factory
 O padrão Factory é usado no sistema para encapsular a lógica de criação de objetos, permitindo a criação de diferentes tipos de objetos com interfaces comuns sem especificar suas classes concretas. Aplicamos este padrão para a criação de objetos Editora, facilitando a expansão e manutenção do sistema ao adicionar novos tipos de editoras ou modificar as existentes sem alterar o código cliente.
 
