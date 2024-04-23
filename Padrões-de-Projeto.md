@@ -1,49 +1,78 @@
 Singleton
-Utilizamos o padrão Singleton para garantir uma única instância da classe GerenciadorBD, responsável pela gestão da conexão com o banco de dados.
+Utilizamos o padrão Singleton para garantir uma única instância da classe GerenciadorBDFacede, responsável pela gestão da conexão com o banco de dados.
 
 Snippet de Código:
-public class GerenciadorBD {
-    private static GerenciadorBD instancia;
-    public static synchronized GerenciadorBD getInstancia() {
+public class GerenciadorBDFacede {
+    private static GerenciadorBDFacede instancia;
+
+    private GerenciadorBDFacede() { ... }
+
+    public static synchronized GerenciadorBDFacede getInstancia() {
         if (instancia == null) {
-            instancia = new GerenciadorBD();
+            instancia = new GerenciadorBDFacede();
         }
         return instancia;
     }
 }
 
-Observer
-O padrão de projeto Observer é utilizado para gerenciar a comunicação entre objetos de maneira que, quando um objeto muda seu estado, todos os seus dependentes são notificados e atualizados automaticamente. No sistema, esse padrão é empregado para gerenciar as notificações relacionadas às mudanças no estado dos livros, como alterações na quantidade disponível.
+Factory
+O padrão Factory é usado no sistema para encapsular a lógica de criação de objetos, permitindo a criação de diferentes tipos de objetos com interfaces comuns sem especificar suas classes concretas. Aplicamos este padrão para a criação de objetos Editora, facilitando a expansão e manutenção do sistema ao adicionar novos tipos de editoras ou modificar as existentes sem alterar o código cliente.
 
-Contexto no Software:
-
-Livro atua como o sujeito observável.
-IndexController atua como um observador, que recebe atualizações quando mudanças ocorrem.
 Snippet de Código:
-public class Livro {
-    private List<LivroObserver> observers = new ArrayList<>();
+public interface EditoraFactory {
+    Editora createEditora(String nome);
+}
 
-    public void addObserver(LivroObserver observer) {
-        observers.add(observer);
+public class ConcretaEditoraFactory implements EditoraFactory {
+    @Override
+    public Editora createEditora(String nome) {
+        return new Editora(nome);
     }
+}
 
-    public void notifyObservers() {
-        for (LivroObserver observer : observers) {
-            observer.update(this);
-        }
+Facade
+O padrão Facade é implementado através da classe GerenciadorBDFacede para fornecer uma interface simplificada aos complexos subsistemas do banco de dados. Isso permite aos clientes operarem com complexas operações de maneira mais simples, organizando melhor o código e reduzindo dependências cruzadas.
+
+Snippet de Código:
+public class GerenciadorBDFacede {
+    // Facade oferece métodos simplificados para operações complexas
+    public void registrarUsuario(String nome, String email) {
+        Usuario usuario = new Usuario(nome, email);
+        usuarios.add(usuario);
+    }
+}
+
+Observer
+Utilizamos o padrão Observer para permitir que objetos interessados sejam notificados sobre mudanças em objetos observáveis sem estarem diretamente acoplados a eles. No nosso projeto, IndexController observa mudanças nos Livros, permitindo atualizar a UI de forma reativa quando o estado de um livro muda.
+
+Snippet de Código:
+public interface LivroObserver {
+    void update(Livro livro);
+}
+
+public class IndexController implements LivroObserver {
+    @Override
+    public void update(Livro livro) {
+        // Atualiza UI 
     }
 }
 
 Mediator
-O padrão Mediator é utilizado para reduzir o acoplamento complexo entre objetos, centralizando a forma como diferentes objetos interagem. No nosso sistema, BibliotecaMediator facilita a interação entre Usuario e Livro ao centralizar a lógica de aluguel de livros, garantindo que todas as operações sejam gerenciadas por um mediador único.
+O padrão Mediator é usado para centralizar a comunicação complexa e distribuída entre objetos relacionados, promovendo um acoplamento mais fraco e evitando que os objetos se comuniquem diretamente. O BibliotecaMediator gerencia a interação entre Usuarios e Livros, como no processo de aluguel de livros.
 
-Contexto no Software:
-
-BibliotecaMediator age como mediador para operações de aluguel entre os objetos Usuario e Livro.
 Snippet de Código:
+public class BibliotecaMediator implements AluguelLivroMediator {
 
-public class BibliotecaMediator {
-    public boolean alugarLivro(Usuario usuario, Livro livro) {
-        return true;  
-    }
+	@Override
+	public boolean alugarLivro(Usuario usuario, Livro livro) {
+		if (livro.getQuantidade() > 0) {
+            livro.setQuantidade(livro.getQuantidade() - 1);
+            System.out.println("Livro alugado com sucesso por: " + usuario.getNome());
+            return true;
+        } else {
+            System.out.println("Livro não está disponível para aluguel.");
+            return false;
+        }
+	}
 }
+
