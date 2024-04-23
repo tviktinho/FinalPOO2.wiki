@@ -35,18 +35,19 @@ public class ConcretaEditoraFactory implements EditoraFactory {
 O padrão Facade é implementado através da classe GerenciadorBDFacede para fornecer uma interface simplificada aos complexos subsistemas do banco de dados. Isso permite aos clientes operarem com complexas operações de maneira mais simples, organizando melhor o código e reduzindo dependências cruzadas.
 
 Snippet de Código:
-
+```
 public class GerenciadorBDFacede {
     public void registrarUsuario(String nome, String email) {
         Usuario usuario = new Usuario(nome, email);
         usuarios.add(usuario);
     }
 }
-
+```
 # Observer
 Utilizamos o padrão Observer para permitir que objetos interessados sejam notificados sobre mudanças em objetos observáveis sem estarem diretamente acoplados a eles. No nosso projeto, IndexController observa mudanças nos Livros, permitindo atualizar a UI de forma reativa quando o estado de um livro muda.
 
 Snippet de Código:
+```
 public interface LivroObserver {
     void update(Livro livro);
 }
@@ -57,7 +58,7 @@ public class IndexController implements LivroObserver {
         // Atualiza UI 
     }
 }
-
+```
 # Mediator
 O padrão Mediator é usado para centralizar a comunicação complexa e distribuída entre objetos relacionados, promovendo um acoplamento mais fraco e evitando que os objetos se comuniquem diretamente. O BibliotecaMediator gerencia a interação entre Usuarios e Livros, como no processo de aluguel de livros.
 
