@@ -1,4 +1,4 @@
-Singleton
+### Singleton
 Utilizamos o padrão Singleton para garantir uma única instância da classe GerenciadorBDFacede, responsável pela gestão da conexão com o banco de dados.
 
 Snippet de Código:
