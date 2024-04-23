@@ -22,6 +22,7 @@ public interface LivroObserver {
 Os detalhes internos das classes, como o manuseio de dados dentro da classe GerenciadorBDFacede, são ocultados de outras classes, que interagem com essa classe através de métodos públicos bem definidos.
 
 Snippet de Código: (no caso seria a classe gerenciador inteira, mas coloquei só um pedaço)
+```java
 public class GerenciadorBDFacede {
     private static GerenciadorBDFacede instancia;
     private List<Usuario> usuarios;
@@ -48,3 +49,4 @@ public class GerenciadorBDFacede {
         return new ArrayList<>(this.usuarios);
     }
 }
+```
